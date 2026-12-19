@@ -22,7 +22,7 @@
       color: var(--frost);
       min-height: 100vh;
       padding: 2.25rem 1rem 7.5rem;
-      overflow-x: hidden;
+      overflow-x: clip;
       background:
         radial-gradient(ellipse 85% 42% at 50% 6%, rgba(74, 222, 198, 0.18), transparent 68%),
         radial-gradient(ellipse 70% 35% at 25% 18%, rgba(125, 211, 252, 0.22), transparent 65%),
@@ -51,7 +51,7 @@
       height: 310px;
       pointer-events: none;
       z-index: 0;
-      transform: translateY(var(--scene-shift, 0px));
+      transform: translate3d(0, var(--scene-shift, 0px), 0);
       transition: transform 0.08s linear;
     }
 
@@ -61,7 +61,7 @@
       display: block;
     }
 
-    /* Frosted ice rim at bottom edge (replaces brown base) */
+    /* Frosted ice rim at bottom edge */
     .globe-base {
       position: fixed;
       left: 50%;
@@ -126,6 +126,7 @@
       height: 20px;
       border-radius: 50% 50% 45% 45%;
       position: relative;
+      opacity: 1;
       animation: twinkle 1.6s ease-in-out infinite alternate;
     }
 
@@ -268,8 +269,9 @@
 
     a.btn:hover { background: #ffffff; }
 
+    /* Keep bulbs visible even when reduced motion is enabled */
     @media (prefers-reduced-motion: reduce) {
-      #snow-canvas, .bulb { display: none; animation: none; }
+      .bulb { animation: none; opacity: 1; transform: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .globe-scene { transform: none; }
     }
@@ -281,13 +283,9 @@
 
   <div class="globe-scene" aria-hidden="true">
     <svg viewBox="0 0 1440 310" preserveAspectRatio="none">
-      <!-- Far pine treeline -->
       <path fill="#103657" opacity="0.72" d="M0,210 L45,140 L90,210 L130,125 L175,210 L230,135 L280,210 L340,118 L395,210 L450,145 L510,210 L570,120 L630,210 L690,132 L750,210 L815,112 L875,210 L935,138 L995,210 L1065,122 L1125,210 L1190,142 L1255,210 L1320,126 L1385,210 L1440,148 L1440,310 L0,310 Z" />
-      <!-- Mid pine treeline -->
       <path fill="#0b2842" opacity="0.9" d="M0,245 L60,165 L120,245 L185,152 L245,245 L315,172 L375,245 L445,150 L515,245 L585,168 L655,245 L730,146 L805,245 L875,162 L945,245 L1020,154 L1095,245 L1170,170 L1245,245 L1320,156 L1390,245 L1440,178 L1440,310 L0,310 Z" />
-      <!-- Back snowdrift -->
       <path fill="#a9d4ee" d="M0,248 Q360,192 720,236 T1440,224 L1440,310 L0,310 Z" />
-      <!-- Foreground snowbank -->
       <path fill="#e7f6ff" d="M0,268 Q410,228 840,266 T1440,252 L1440,310 L0,310 Z" />
     </svg>
   </div>
@@ -421,55 +419,95 @@
     // Subtle parallax shift on the pine/snowglobe landscape while scrolling
     const scene = document.querySelector(".globe-scene");
     if (!reducedMotion && scene) {
+      let ticking = false;
       const updateParallax = () => {
         const shift = Math.min(28, window.scrollY * 0.06);
         scene.style.setProperty("--scene-shift", `${shift}px`);
+        ticking = false;
       };
-      window.addEventListener("scroll", updateParallax, { passive: true });
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      }, { passive: true });
     }
 
-    // Falling snow canvas
+    // Falling snow canvas with DPR scaling and context guard
     const canvas = document.getElementById("snow-canvas");
-    const ctx = canvas.getContext("2d");
-    const snowPaused = reducedMotion;
-    let flakes = [];
+    const ctx = canvas?.getContext("2d");
 
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const count = Math.min(140, Math.max(55, Math.floor(canvas.width / 12)));
-      flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 1.4 + Math.random() * 3.2,
-        speedY: 0.65 + Math.random() * 1.5,
-        drift: (Math.random() - 0.5) * 0.85,
-        alpha: 0.35 + Math.random() * 0.62
-      }));
-    };
+    if (canvas && ctx) {
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let flakes = [];
 
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const f of flakes) {
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(240, 250, 255, ${f.alpha})`;
-        ctx.fill();
+      const resize = () => {
+        const vp = window.visualViewport;
+        width = Math.max(1, Math.round(vp ? vp.width : window.innerWidth));
+        height = Math.max(1, Math.round(vp ? vp.height : window.innerHeight));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-        if (!snowPaused) {
-          f.y += f.speedY;
-          f.x += f.drift + Math.sin(f.y * 0.01) * 0.25;
-          if (f.y > canvas.height + 8) f.y = -8;
-          if (f.x > canvas.width + 8) f.x = -8;
-          if (f.x < -8) f.x = canvas.width + 8;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(140, Math.max(55, Math.floor(width / 12)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.4 + Math.random() * 3.2,
+          speedY: 0.65 + Math.random() * 1.5,
+          drift: (Math.random() - 0.5) * 0.85,
+          alpha: 0.35 + Math.random() * 0.62
+        }));
+      };
+
+      const renderFlakes = (advance) => {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 250, 255, ${f.alpha})`;
+          ctx.fill();
+
+          if (advance) {
+            f.y += f.speedY;
+            f.x += f.drift + Math.sin(f.y * 0.01) * 0.25;
+            if (f.y > height + 8) {
+              f.y = -8;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 8) f.x = -8;
+            if (f.x < -8) f.x = width + 8;
+          }
         }
-      }
-      requestAnimationFrame(draw);
-    };
+      };
 
-    window.addEventListener("resize", resize);
-    resize();
-    draw();
+      resize();
+      renderFlakes(false);
+
+      if (!reducedMotion) {
+        let rafId = 0;
+        const loop = () => {
+          renderFlakes(true);
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          } else if (!rafId) {
+            rafId = requestAnimationFrame(loop);
+          }
+        });
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.visualViewport?.addEventListener("resize", resize, { passive: true });
+    }
   </script>
 </body>
 </html>
