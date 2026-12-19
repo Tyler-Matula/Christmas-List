@@ -70,30 +70,6 @@
       letter-spacing: -0.02em;
     }
 
-    .subtitle {
-      color: var(--muted);
-      margin: 0.65rem auto 0;
-      max-width: 58ch;
-    }
-
-    .controls {
-      margin-top: 1rem;
-      display: flex;
-      justify-content: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.45rem 0.9rem;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
     h2 {
       font-size: 1.35rem;
       margin: 2.4rem 0 1rem;
@@ -124,25 +100,7 @@
     }
 
     .preview {
-      height: 175px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .preview.has-image .fallback {
-      display: none;
-    }
-
-    .fallback {
-      width: 100%;
-      height: 100%;
+      height: 165px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -159,15 +117,16 @@
     .retailer-dunkin { background: linear-gradient(135deg, #9a3412, #db2777); }
 
     .retailer-name {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .preview-hint {
-      font-size: 0.82rem;
-      opacity: 0.9;
+      font-size: 0.85rem;
+      opacity: 0.95;
       margin-top: 0.35rem;
     }
 
@@ -240,21 +199,14 @@
     <header>
       <div class="badge">Holiday Wish List</div>
       <h1>Tyler's Christmas List</h1>
-      <p class="subtitle">Click any card to open the store page, or toggle Claim so family members don't buy duplicates.</p>
-      <div class="controls">
-        <button class="pill-btn" id="toggle-snow" type="button">Pause Snow</button>
-        <button class="pill-btn" id="retry-previews" type="button">Refresh Previews</button>
-      </div>
     </header>
 
     <h2>Items</h2>
     <section class="grid">
-      <article class="card" data-id="banana-republic-qzip" data-url="https://www.costco.com/p/-/banana-republic-mens-quarter-zip/4000340915">
-        <div class="preview">
-          <div class="fallback retailer-costco">
-            <div class="retailer-name">Costco</div>
-            <div class="preview-hint">Product Preview</div>
-          </div>
+      <article class="card" data-id="banana-republic-qzip">
+        <div class="preview retailer-costco">
+          <div class="retailer-name">Costco</div>
+          <div class="preview-hint">Product Preview</div>
         </div>
         <div class="card-body">
           <div class="title">Banana Republic Men's Quarter-Zip</div>
@@ -266,16 +218,14 @@
         </div>
       </article>
 
-      <article class="card" data-id="nike-club-hoodie" data-url="https://www.macys.com/shop/product/nike-club-mens-pullover-fleece-logo-hoodie?ID=19794496">
-        <div class="preview">
-          <div class="fallback retailer-macys">
-            <div class="retailer-name">Macy's</div>
-            <div class="preview-hint">Baroque Brown · Size L</div>
-          </div>
+      <article class="card" data-id="nike-club-hoodie">
+        <div class="preview retailer-macys">
+          <div class="retailer-name">Macy's</div>
+          <div class="preview-hint">Large Brown</div>
         </div>
         <div class="card-body">
           <div class="title">Nike Club Men's Pullover Fleece Logo Hoodie</div>
-          <p class="note">Preferred color: Baroque Brown (swatch URL also lists Fir/White, Size L)</p>
+          <p class="note">Large Brown</p>
           <div class="actions">
             <a class="btn" href="https://www.macys.com/shop/product/nike-club-mens-pullover-fleece-logo-hoodie?ID=19794496&pla_country=US&CAGPSPN=pla&swatchColor=Fir/White&swatchSize=L&trackingid=403x1058653635&m_sc=sem&m_sb=Google&m_tp=PLA&m_ac=Google_Mens_PLA&m_ag=Active&m_cn=GS_Mens_PLA_Best_Seller_Active&m_pi=go_cmp-21988867875_adg-171797754676_ad-724528077244_pla-2383595999031_dev-c_ext-_prd-198959644045USA&gad_source=1&gad_campaignid=21988867875&gbraid=0AAAAAD-Tw4LJm-x-W--vdOOfeh-CW1oVj&gclid=Cj0KCQiA85jZBhCrARIsAE592k8WBFAQWnuuK0NWboM4hRuRcVnQ1aN1mCzvlu609l3cu-YmPA0EjPIaAvAYEALw_wcB" target="_blank" rel="noopener noreferrer">View at Macy's</a>
             <button class="claim-btn" type="button">Claim</button>
@@ -283,12 +233,10 @@
         </div>
       </article>
 
-      <article class="card" data-id="based-leave-in" data-url="https://www.target.com/p/based-hydration-38-frizz-control-leave-in-conditioner-9-3-fl-oz/-/A-95263472">
-        <div class="preview">
-          <div class="fallback retailer-target">
-            <div class="retailer-name">Target</div>
-            <div class="preview-hint">9.3 fl oz</div>
-          </div>
+      <article class="card" data-id="based-leave-in">
+        <div class="preview retailer-target">
+          <div class="retailer-name">Target</div>
+          <div class="preview-hint">9.3 fl oz</div>
         </div>
         <div class="card-body">
           <div class="title">Based Hydration 38 Frizz Control Leave-In Conditioner</div>
@@ -300,12 +248,10 @@
         </div>
       </article>
 
-      <article class="card" data-id="manscaped-grooming" data-url="https://www.amazon.com/dp/B0CDNT3PH2">
-        <div class="preview">
-          <div class="fallback retailer-amazon">
-            <div class="retailer-name">Amazon</div>
-            <div class="preview-hint">Grooming Kit</div>
-          </div>
+      <article class="card" data-id="manscaped-grooming">
+        <div class="preview retailer-amazon">
+          <div class="retailer-name">Amazon</div>
+          <div class="preview-hint">Grooming Kit</div>
         </div>
         <div class="card-body">
           <div class="title">MANSCAPED Precision Grooming Kit</div>
@@ -320,12 +266,10 @@
 
     <h2>Gift Cards</h2>
     <section class="grid">
-      <article class="card" data-id="gc-moes" data-url="https://www.moes.com/gift-cards">
-        <div class="preview">
-          <div class="fallback retailer-moes">
-            <div class="retailer-name">Moe's</div>
-            <div class="preview-hint">Gift Card</div>
-          </div>
+      <article class="card" data-id="gc-moes">
+        <div class="preview retailer-moes">
+          <div class="retailer-name">Moe's</div>
+          <div class="preview-hint">Gift Card</div>
         </div>
         <div class="card-body">
           <div class="title">Moe's Southwest Grill Gift Card</div>
@@ -336,12 +280,10 @@
         </div>
       </article>
 
-      <article class="card" data-id="gc-target" data-url="https://www.target.com/c/gift-cards/-/N-5xsxf">
-        <div class="preview">
-          <div class="fallback retailer-target">
-            <div class="retailer-name">Target</div>
-            <div class="preview-hint">Gift Card</div>
-          </div>
+      <article class="card" data-id="gc-target">
+        <div class="preview retailer-target">
+          <div class="retailer-name">Target</div>
+          <div class="preview-hint">Gift Card</div>
         </div>
         <div class="card-body">
           <div class="title">Target Gift Card</div>
@@ -352,12 +294,10 @@
         </div>
       </article>
 
-      <article class="card" data-id="gc-amazon" data-url="https://www.amazon.com/gift-cards">
-        <div class="preview">
-          <div class="fallback retailer-amazon">
-            <div class="retailer-name">Amazon</div>
-            <div class="preview-hint">Gift Card</div>
-          </div>
+      <article class="card" data-id="gc-amazon">
+        <div class="preview retailer-amazon">
+          <div class="retailer-name">Amazon</div>
+          <div class="preview-hint">Gift Card</div>
         </div>
         <div class="card-body">
           <div class="title">Amazon Gift Card</div>
@@ -368,12 +308,10 @@
         </div>
       </article>
 
-      <article class="card" data-id="gc-dunkin" data-url="https://www.dunkindonuts.com/en/dd-perks/gift-cards">
-        <div class="preview">
-          <div class="fallback retailer-dunkin">
-            <div class="retailer-name">Dunkin'</div>
-            <div class="preview-hint">Gift Card</div>
-          </div>
+      <article class="card" data-id="gc-dunkin">
+        <div class="preview retailer-dunkin">
+          <div class="retailer-name">Dunkin'</div>
+          <div class="preview-hint">Gift Card</div>
         </div>
         <div class="card-body">
           <div class="title">Dunkin' Gift Card</div>
@@ -387,34 +325,6 @@
   </main>
 
   <script>
-    // Best-effort client-side og:image lookup; keeps retailer fallback when blocked.
-    async function loadPreviews() {
-      const cards = [...document.querySelectorAll(".card[data-url]")];
-      await Promise.all(cards.map(async (card) => {
-        const url = card.dataset.url;
-        const box = card.querySelector(".preview");
-        const title = card.querySelector(".title")?.textContent || "Product preview";
-        try {
-          const res = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(url)}`);
-          if (!res.ok) return;
-          const json = await res.json();
-          const imgUrl = json?.data?.image?.url;
-          if (!imgUrl) return;
-
-          const img = new Image();
-          img.alt = title;
-          img.onload = () => {
-            box.querySelector("img")?.remove();
-            box.classList.add("has-image");
-            box.prepend(img);
-          };
-          img.src = imgUrl;
-        } catch {
-          // Keep styled retailer fallback on network or rate-limit failure.
-        }
-      }));
-    }
-
     // Claim state in localStorage
     const STORAGE_KEY = "tylers-christmas-list-claimed";
     const claimed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
@@ -439,8 +349,7 @@
     // Falling snow canvas
     const canvas = document.getElementById("snow-canvas");
     const ctx = canvas.getContext("2d");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let snowPaused = reducedMotion;
+    const snowPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let flakes = [];
 
     const resize = () => {
@@ -476,19 +385,9 @@
       requestAnimationFrame(draw);
     };
 
-    const toggleBtn = document.getElementById("toggle-snow");
-    toggleBtn.textContent = snowPaused ? "Resume Snow" : "Pause Snow";
-    toggleBtn.addEventListener("click", () => {
-      snowPaused = !snowPaused;
-      toggleBtn.textContent = snowPaused ? "Resume Snow" : "Pause Snow";
-    });
-
-    document.getElementById("retry-previews").addEventListener("click", loadPreviews);
-
     window.addEventListener("resize", resize);
     resize();
     draw();
-    loadPreviews();
   </script>
 </body>
 </html>
