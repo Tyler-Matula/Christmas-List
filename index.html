@@ -6,16 +6,12 @@
   <title>Tyler's Christmas List</title>
   <style>
     :root {
-      --cookie-dark: #4e2712;
-      --cookie-mid: #7c3f1d;
-      --cookie-light: #9e5328;
-      --icing: #fff9f2;
-      --icing-shadow: #e6d2be;
-      --surface: rgba(44, 21, 9, 0.9);
-      --surface-2: rgba(66, 33, 15, 0.95);
-      --text: #fff9f2;
-      --muted: #f2d5b8;
-      --border: rgba(255, 249, 242, 0.22);
+      --sky-top: #07192d;
+      --sky-mid: #10385c;
+      --frost: #e8f6ff;
+      --frost-dim: #b9dcf2;
+      --surface: rgba(12, 37, 63, 0.72);
+      --border: rgba(214, 243, 255, 0.34);
     }
 
     * { box-sizing: border-box; }
@@ -23,16 +19,42 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
+      color: var(--frost);
       min-height: 100vh;
-      padding: 2.25rem 1rem 4rem;
+      padding: 2.25rem 1rem 6rem;
       overflow-x: hidden;
-      background-color: var(--cookie-dark);
-      background-image:
-        radial-gradient(circle at 24px 24px, rgba(255, 249, 242, 0.14) 3px, transparent 3.5px),
-        radial-gradient(circle at 72px 72px, rgba(255, 249, 242, 0.1) 2.5px, transparent 3px),
-        linear-gradient(160deg, #6d3618 0%, #4e2712 48%, #36190a 100%);
-      background-size: 96px 96px, 96px 96px, 100% 100%;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(164, 224, 255, 0.24), transparent 52%),
+        radial-gradient(circle at 50% 50%, transparent 56%, rgba(4, 15, 29, 0.72) 100%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 58%, #1d577d 100%);
+    }
+
+    /* Distant snowy pine ridge + curved snowglobe rim */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 32%, transparent 72%, rgba(180, 232, 255, 0.12) 100%),
+        radial-gradient(135% 95% at 50% 45%, transparent 68%, rgba(210, 242, 255, 0.24) 72%, rgba(5, 19, 36, 0.82) 100%);
+    }
+
+    .globe-hills {
+      position: fixed;
+      left: -6%;
+      right: -6%;
+      bottom: -36px;
+      height: 175px;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 85% at 18% 100%, #d8effc 0%, #9bc8e6 68%, transparent 72%),
+        radial-gradient(ellipse 70% 95% at 52% 100%, #eef9ff 0%, #b5d9f0 70%, transparent 74%),
+        radial-gradient(ellipse 65% 80% at 86% 100%, #cce8f8 0%, #8ebcd9 68%, transparent 72%);
+      border-top: 2px solid rgba(255, 255, 255, 0.45);
+      filter: drop-shadow(0 -8px 24px rgba(173, 224, 255, 0.28));
     }
 
     #snow-canvas {
@@ -55,13 +77,15 @@
       position: relative;
       text-align: center;
       margin-bottom: 2.5rem;
-      padding: 2.6rem 1.5rem 2.3rem;
-      background: linear-gradient(180deg, #8b4720 0%, #5c2d13 100%);
-      border: 4px solid var(--icing);
-      border-radius: 30px;
+      padding: 2.5rem 1.5rem 2.25rem;
+      background: linear-gradient(180deg, rgba(24, 72, 112, 0.78) 0%, rgba(10, 34, 58, 0.86) 100%);
+      border: 2px solid rgba(226, 247, 255, 0.55);
+      border-radius: 34px;
+      backdrop-filter: blur(10px);
       box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.42),
-        inset 0 0 0 3px rgba(124, 63, 29, 0.65);
+        0 20px 44px rgba(3, 14, 28, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 0 36px rgba(155, 223, 255, 0.14);
     }
 
     .lights-border {
@@ -91,14 +115,14 @@
       left: 3px;
       width: 8px;
       height: 6px;
-      background: #2b180e;
+      background: #17324a;
       border-radius: 2px;
     }
 
-    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 14px #ff4d4d; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #4ade80; box-shadow: 0 0 14px #4ade80; animation-delay: 0.35s; }
-    .bulb:nth-child(4n+3) { background: #facc15; box-shadow: 0 0 14px #facc15; animation-delay: 0.7s; }
-    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; animation-delay: 1.05s; }
+    .bulb:nth-child(4n+1) { background: #ff6b6b; box-shadow: 0 0 14px #ff6b6b; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #6ee7b7; box-shadow: 0 0 14px #6ee7b7; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #fde047; box-shadow: 0 0 14px #fde047; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+4) { background: #7dd3fc; box-shadow: 0 0 14px #7dd3fc; animation-delay: 1.05s; }
 
     @keyframes twinkle {
       0% { opacity: 0.45; transform: scale(0.92); }
@@ -111,18 +135,19 @@
       font-size: clamp(2.5rem, 7vw, 4.4rem);
       font-weight: 800;
       letter-spacing: 0.02em;
-      color: var(--icing);
+      color: #ffffff;
       text-shadow:
-        0 4px 0 #3a1a09,
-        0 0 24px rgba(250, 204, 21, 0.32);
+        0 3px 14px rgba(135, 214, 255, 0.55),
+        0 4px 0 rgba(7, 25, 45, 0.7);
     }
 
     h2 {
       font-size: 1.4rem;
       margin: 2.35rem 0 1rem;
       padding-bottom: 0.55rem;
-      border-bottom: 2px dashed rgba(255, 249, 242, 0.35);
-      color: var(--icing);
+      border-bottom: 2px solid rgba(214, 243, 255, 0.35);
+      color: var(--frost);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .grid {
@@ -133,18 +158,21 @@
 
     .card {
       background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 14px 30px rgba(3, 14, 28, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: var(--icing);
+      border-color: rgba(255, 255, 255, 0.75);
     }
 
     .item-banner {
@@ -154,24 +182,24 @@
       justify-content: center;
       text-align: center;
       padding: 1.25rem 1rem;
-      border-bottom: 3px solid var(--icing);
+      border-bottom: 2px solid rgba(226, 247, 255, 0.45);
     }
 
-    .banner-1 { background: linear-gradient(135deg, #b91c1c, #ea580c); }
-    .banner-2 { background: linear-gradient(135deg, #15803d, #0f766e); }
-    .banner-3 { background: linear-gradient(135deg, #b45309, #dc2626); }
-    .banner-4 { background: linear-gradient(135deg, #1d4ed8, #7e22ce); }
-    .banner-5 { background: linear-gradient(135deg, #991b1b, #d97706); }
-    .banner-6 { background: linear-gradient(135deg, #166534, #ca8a04); }
-    .banner-7 { background: linear-gradient(135deg, #9d174d, #ea580c); }
-    .banner-8 { background: linear-gradient(135deg, #0369a1, #15803d); }
+    .banner-1 { background: linear-gradient(135deg, #1d4ed8, #0ea5e9); }
+    .banner-2 { background: linear-gradient(135deg, #0f766e, #38bdf8); }
+    .banner-3 { background: linear-gradient(135deg, #0369a1, #818cf8); }
+    .banner-4 { background: linear-gradient(135deg, #1e3a8a, #06b6d4); }
+    .banner-5 { background: linear-gradient(135deg, #0284c7, #34d399); }
+    .banner-6 { background: linear-gradient(135deg, #1d4ed8, #a5f3fc); }
+    .banner-7 { background: linear-gradient(135deg, #0f4c81, #60a5fa); }
+    .banner-8 { background: linear-gradient(135deg, #0e7490, #93c5fd); }
 
     .item-name {
       font-size: 1.22rem;
       font-weight: 800;
       line-height: 1.28;
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 2px 10px rgba(3, 18, 38, 0.55);
     }
 
     .card-body {
@@ -183,7 +211,7 @@
     }
 
     .desc {
-      color: var(--muted);
+      color: var(--frost-dim);
       font-size: 0.94rem;
       font-weight: 600;
       margin: 0;
@@ -194,13 +222,13 @@
       display: block;
       text-align: center;
       text-decoration: none;
-      background: var(--icing);
-      color: #3b1c0c;
+      background: linear-gradient(180deg, #ffffff 0%, #d8f1ff 100%);
+      color: #09223b;
       font-weight: 800;
       font-size: 0.92rem;
       padding: 0.68rem 0.9rem;
       border-radius: 12px;
-      box-shadow: 0 3px 0 var(--icing-shadow);
+      box-shadow: 0 4px 14px rgba(145, 220, 255, 0.25);
     }
 
     a.btn:hover { background: #ffffff; }
@@ -212,6 +240,7 @@
 </head>
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="globe-hills" aria-hidden="true"></div>
 
   <main class="container">
     <header>
@@ -235,7 +264,7 @@
           <div class="item-name">Banana Republic Men's Quarter-Zip</div>
         </div>
         <div class="card-body">
-          <p class="desc">Color: Brown, Size: Large</p>
+          <p class="desc">Color: Blue, Size: Large</p>
           <a class="btn" href="https://www.costco.com/p/-/banana-republic-mens-quarter-zip/4000340915" target="_blank" rel="noopener noreferrer">View at Costco</a>
         </div>
       </article>
@@ -318,14 +347,14 @@
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const count = Math.min(120, Math.max(45, Math.floor(canvas.width / 14)));
+      const count = Math.min(130, Math.max(50, Math.floor(canvas.width / 13)));
       flakes = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 1.5 + Math.random() * 3,
-        speedY: 0.7 + Math.random() * 1.6,
-        drift: (Math.random() - 0.5) * 0.8,
-        alpha: 0.35 + Math.random() * 0.55
+        r: 1.4 + Math.random() * 3.1,
+        speedY: 0.65 + Math.random() * 1.5,
+        drift: (Math.random() - 0.5) * 0.85,
+        alpha: 0.35 + Math.random() * 0.6
       }));
     };
 
@@ -334,7 +363,7 @@
       for (const f of flakes) {
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 249, 242, ${f.alpha})`;
+        ctx.fillStyle = `rgba(240, 250, 255, ${f.alpha})`;
         ctx.fill();
 
         if (!snowPaused) {
